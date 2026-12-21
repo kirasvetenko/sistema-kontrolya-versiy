@@ -13,3 +13,5 @@ assert json.loads(run("features.txt").stdout)["lines"] == 3
 assert run("-", b"\xff").returncode == 2
 assert run("missing-file-example.txt").returncode == 2
 print("4 integration tests passed")
+assert json.loads(run("-", b"\xef\xbb\xbf").stdout)["words"] == 0
+print("BOM regression passed")
