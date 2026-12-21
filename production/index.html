@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>TextStat • Анализ строк и слов</title><style>
+body{margin:6vh auto;padding:0 6vw;max-width:840px;background:#faf6ec;color:#162d37;font:18px/1.5 system-ui}
+h1{font: bold clamp(32px,6vw,68px)/1.1 Georgia}small,a{color:#006757}
+textarea,pre{width:100%;padding:20px;box-sizing:border-box;font:16px/1.6 monospace;border:1px solid #718a81;overflow:auto}
+output{display:block;background:#123d3d;color:white;padding:16px;margin-bottom:32px}
+</style><small>СВИТЕНКО КИРА · production · 270a8dc8</small>
+<h1>TextStat • Анализ строк и слов</h1><p>Введите текст для подсчёта строк и слов. Данные остаются в браузере.</p>
+<textarea rows="5" aria-label="Текст">Кира Свитенко
+Git</textarea><output aria-live="polite"></output>
+<a href="textstat.py" download>Скачать утилиту Python</a>
+<pre>python textstat.py example.txt</pre><details><summary>Исходный код версии</summary><pre>&quot;&quot;&quot;Inspect a UTF-8 file or stdin.&quot;&quot;&quot;
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def inspect_text(text):
+    result = {&quot;lines&quot;: len(text.splitlines()), &quot;words&quot;: len(text.split())}
+    if os.getenv(&quot;SHOW_CHARS&quot;) == &quot;1&quot;:
+        result[&quot;characters&quot;] = len(text)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;file&quot;, help=&quot;UTF-8 path or - for stdin&quot;)
+    arg = parser.parse_args()
+    try:
+        data = sys.stdin.buffer.read() if arg.file == &quot;-&quot; else Path(arg.file).read_bytes()
+        print(json.dumps(inspect_text(data.decode(&quot;utf-8-sig&quot;))))
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></details>
+<script>
+const box=document.querySelector('textarea');
+(box.oninput=()=>{let s=box.value;document.querySelector('output').textContent=
+'Строк: '+(s?s.replace(/\n$/,'').split('\n').length:0)+'  ·  Слов: '+(s.match(/\S+/g)||[]).length;})();
+</script></html>
