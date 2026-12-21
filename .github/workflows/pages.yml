@@ -12,7 +12,7 @@ on:
         description: Review number for manual stop
   push:
     branches: [staging]
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, closed]
 permissions:
   contents: write
@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    if: (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     outputs:
       target: ${{ steps.pick.outputs.target }}
@@ -36,7 +36,7 @@ jobs:
           TARGET: ${{ inputs.target || 'staging' }}
         run: |
           stop=no
-          if [[ "$GITHUB_EVENT_NAME" == pull_request_target || "$TARGET" == stop ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$TARGET" == stop ]]; then
             [[ "$NUMBER" =~ ^[0-9]+$ ]]
             if [[ "$ACTION" == closed || "$TARGET" == stop ]]; then stop=yes; fi
             TARGET=review-$NUMBER
