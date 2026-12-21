@@ -19,7 +19,7 @@ def main():
     arg = parser.parse_args()
     try:
         data = sys.stdin.buffer.read() if arg.file == "-" else Path(arg.file).read_bytes()
-        print(json.dumps(inspect_text(data.decode("utf-8-sig"))))
+        print(json.dumps(inspect_text(data.decode("utf-8"))))
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))
 
