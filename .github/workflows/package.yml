@@ -41,3 +41,10 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$APP_VERSION"
+  downstream:
+    needs: container
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: read
+    uses: kirasvetenko/shared-assets/.github/workflows/consumer.yml@39d88de199e4b8b390c13579dcf6cd641a300590
