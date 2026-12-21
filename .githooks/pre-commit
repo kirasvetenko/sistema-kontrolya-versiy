@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eo pipefail
 while IFS= read -r -d '' f; do
+  [[ -d "$f" ]] && continue
   if git show ":$f" | grep -Ei '^[[:space:]]*(password|api_key|token)[[:space:]]*=' >/dev/null; then
     echo "Potential secret in $f"; exit 1
   fi
