@@ -1,3 +1,8 @@
+081e362 ci: publish same-repository previews on pull request events
+8dae1f0 docs: name the text analysis page
+f41c6e4 docs: specify the two metrics in the title
+55eb389 fix: exclude the UTF-8 byte order mark from word counts
+4f86420 build: verify three submodules and LFS fixtures and publish TextStat to GHCR
 b9557a0 ci: isolate review pages and support manual promotion and rollback
 5eb6d29 ci: build a zipapp, test its interface and export Cobertura on schedule
 2ec1e5f chore: prepare TextStat 1.0.0
