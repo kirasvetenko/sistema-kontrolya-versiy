@@ -1,0 +1,13 @@
+*   8c57074 feat: integrate addition
+|\  
+| * 52e16c8 docs: describe the return value of add
+| * 3924c58 feat: add two numbers
+|/  
+* 64c56ee docs: record conflict, comparison and commit graph
+* 56c7fe3 feat: add third feature
+* 50e78d8 fix: replace the second feature
+* e2d9e4e Revert "feat: add second feature"
+* 83ed13b feat: add second feature
+* efc49a9 feat: add first feature
+* 600df5c chore: exclude temporary and local files
+* 8dfb7a1 docs: introduce version control coursework
