@@ -52,3 +52,10 @@ python integration.py textstat.py
 - [История версий](CHANGELOG.md)
 - [Условия использования](LICENSE)
 - [Материалы защиты](docs/defense.md)
+
+## Ссылки для защиты
+
+- [Рабочая страница](https://kirasvetenko.github.io/sistema-kontrolya-versiy/production/)
+- [Тестовая страница](https://kirasvetenko.github.io/sistema-kontrolya-versiy/staging/)
+- [Вопросы к защите](docs/questions.md)
+- [Запуск контейнера](https://github.com/kirasvetenko/shared-assets/actions/runs/50833164471)

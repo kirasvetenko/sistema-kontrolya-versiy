@@ -42,5 +42,10 @@ characters. Для первого релиза полезна стабилиза
 
 ## Проверка на GitHub
 
-Продвижение веток в защищённую main и запуск окружений требуют доступа к
-удалённому проекту.
+Выпуск вошёл в main через запрос № 6. В запросе № 7 принято исправление
+BOM. Ветка develop также содержит исправление. Ветки staging и production
+опубликованы для версии 270a8dc8. Проверки CI прошли.
+
+- [Слияние выпуска](https://github.com/kirasvetenko/sistema-kontrolya-versiy/pull/6)
+- [Исправление BOM](https://github.com/kirasvetenko/sistema-kontrolya-versiy/pull/7)
+- [Выбор стратегии](../STRATEGIES.md)

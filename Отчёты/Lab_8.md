@@ -46,5 +46,13 @@ echo "Hello Git" | docker run --rm -i textstat
 
 ## Проверка на GitHub
 
-Публикация двух собственных подмодулей и образа, а также docker pull в
-другом проекте ожидают доступа к GitHub.
+Опубликованы shared-library и shared-assets. Задание assets получило
+три подмодуля и проверило оба объекта LFS. При первой попытке GHCR
+отклонил публикацию тега. Повторный запуск успешно отправил образ
+`ghcr.io/kirasvetenko/textstat:1.0.2`.
+
+В отдельном репозитории shared-assets выполнены docker pull и docker run.
+Проверка результата на sample.txt подтвердила две строки и три слова.
+
+- [Сборка](https://github.com/kirasvetenko/sistema-kontrolya-versiy/actions/runs/50832708162)
+- [Проверка потребителя](https://github.com/kirasvetenko/shared-assets/actions/runs/50833164471)

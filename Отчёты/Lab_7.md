@@ -43,5 +43,15 @@ git log --oneline -5
 
 ## Проверка на GitHub
 
-Публикация через GitHub Pages, ограничения production и удаление страницы
-после закрытия запроса требуют проверки в аккаунте.
+Предпросмотр № 8 вернул HTTP 200 и показал коммит 081e362c. После
+слияния его адрес вернул 404. Публиковать production могут только
+защищённые ветки. Запуск из main выполнен вручную.
+
+При отправке staging автоматически опубликована версия 270a8dc8.
+Откат на e4567940 подтверждён в ветке site-state. Для возврата актуальной
+версии повторно запущена публикация staging без параметра revision.
+
+- [Тестовая версия](https://kirasvetenko.github.io/sistema-kontrolya-versiy/staging/)
+- [Рабочая версия](https://kirasvetenko.github.io/sistema-kontrolya-versiy/production/)
+- [Откат](https://github.com/kirasvetenko/sistema-kontrolya-versiy/actions/runs/50833094839)
+- [Восстановление](https://github.com/kirasvetenko/sistema-kontrolya-versiy/actions/runs/50833261786)
