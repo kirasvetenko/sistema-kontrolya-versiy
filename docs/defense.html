@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>TextStat — защита проекта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#173b40;font:clamp(18px,2.1vw,38px)/1.45 Arial,sans-serif}
+html{scroll-snap-type:y mandatory}section{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:6vh 9vw;scroll-snap-align:start}
+section:first-child,section:nth-child(5){background:#103638;color:#fcf9ea}section:first-child h1{font-size:clamp(46px,7vw,128px);max-width:15ch}
+h1,h2{line-height:1.04;letter-spacing:-.04em;margin:.4em 0;font-size:clamp(32px,4vw,86px)}
+p{max-width:61ch;margin:.55em 0}pre{padding:.7em;background:#d9ede2;color:#12383a;margin:.2em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+small{font-weight:bold;letter-spacing:.1em;color:#168272}section:first-child small,section:nth-child(5) small{color:#99e7bd}
+table{border-collapse:collapse;font-size:.88em}td{border-bottom:1px solid #90aaa0;padding:.58em .6em .58em 0}tr:first-child{font-weight:bold}
+@media print{section{page-break-after:always}html{scroll-snap-type:none}}
+</style><section><small>TEXTSTAT &nbsp; 01 / 08</small><h1>TextStat и стратегии ветвления</h1><p>Кира Свитенко, ПИН-б-о-24(2)</p><p>Лабораторные работы № 9 и 10
+16 декабря</p></section><section><small>TEXTSTAT &nbsp; 02 / 08</small><h2>Что считает TextStat</h2><p>Программа принимает файл UTF-8 или поток данных. Для строки с именем
+и второй строки со словом Git результат содержит две строки и три слова.</p><pre>printf &#x27;Кира Свитенко\nGit&#x27; | python textstat.py -</pre><pre>{&quot;lines&quot;: 2, &quot;words&quot;: 3}</pre></section><section><small>TEXTSTAT &nbsp; 03 / 08</small><h2>Как выбрать стратегию ветвления</h2><table><tr><td> Проект </td><td> Стратегия </td><td> Причина </td></tr><tr><td> Программа с плановым выпуском </td><td> Git Flow </td><td> Нужен этап стабилизации </td></tr><tr><td> Сайт с тестовым сервером </td><td> GitLab Flow </td><td> Версию проверяют перед публикацией </td></tr><tr><td> Небольшая библиотека </td><td> Trunk-based </td><td> Частые изменения быстро проверяются </td></tr></table></section><section><small>TEXTSTAT &nbsp; 04 / 08</small><h2>Первый выпуск TextStat</h2><p>В develop вошли три ветки. В первой появился подсчёт строк, во второй
+подсчёт слов, а третья связала обе функции с командной строкой.</p><p>В releases/v1.0.0 зафиксирована версия для тестирования.
+Отдельное исправление из hotfix/utf8-bom вернулось в develop.</p></section><section><small>TEXTSTAT &nbsp; 05 / 08</small><h2>Как пустой файл дал одно слово</h2><p>Метка UTF-8 BOM занимала три байта. Обычный декодер воспринимал её
+как символ, и программа возвращала одно слово.</p><p>Декодер utf-8-sig убирает метку в начале файла.
+Регрессионный тест проверяет, что счётчик возвращает ноль.</p></section><section><small>TEXTSTAT &nbsp; 06 / 08</small><h2>Какие проверки проходит изменение</h2><p>Девять модульных тестов охватывают 23 исполняемые строки двух модулей.
+Пять проверок отдельно запускают собранную программу через командную строку.</p><p>Покрытие строк не доказывает правильность для любого входа.
+Следующий тест должен проверить файл, который больше свободной памяти.</p></section><section><small>TEXTSTAT &nbsp; 07 / 08</small><h2>Как проверить версию перед выпуском</h2><p>Для предпросмотра используется адрес с номером запроса на слияние.
+Ветка staging предназначена для тестового сайта.</p><p>Рабочую версию выбирают вручную из main. Для отката указывают полный
+идентификатор ранее проверенного коммита.</p></section><section><small>TEXTSTAT &nbsp; 08 / 08</small><h2>Дальнейшая разработка</h2><p>Для небольших обновлений TextStat подходят короткие ветки и частые
+слияния. Режим подсчёта символов можно протестировать отдельно.</p><pre>SHOW_CHARS=1 python textstat.py features.txt</pre><p>Следующее изменение — чтение файла по частям с сохранением границ слов.</p></section><script>onkeydown=e=>{let v=({ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1})[e.key];if(v){e.preventDefault();scrollBy(0,v*innerHeight)}}</script></html>
